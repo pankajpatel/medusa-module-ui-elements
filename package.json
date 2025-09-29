@@ -1,0 +1,115 @@
+{
+  "name": "@indiecorner/module-ui-elements",
+  "version": "0.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "clean": "cross-env rimraf dist",
+    "build": "cross-env npm run clean && npm run build:server && npm run build:admin",
+    "build:server": "cross-env npm run clean && tsc -p tsconfig.server.json",
+    "build:admin": "cross-env medusa-admin build --deployment",
+    "prepare:quick": "cross-env NODE_ENV=production tsc -p tsconfig.server.json && medusa-admin bundle",
+    "prepare": "cross-env NODE_ENV=production npm run build:server && medusa-admin bundle",
+    "watch": "cross-env tsc --watch",
+    "test": "cross-env jest",
+    "seed": "cross-env medusa seed -f ./data/seed.json",
+    "start": "cross-env npm run build && medusa start",
+    "start:custom": "cross-env npm run build && node --preserve-symlinks --trace-warnings index.js",
+    "dev": "cross-env npm run build:server && medusa develop"
+  },
+  "devDependencies": {
+    "@medusajs/admin": "latest",
+    "@medusajs/cache-inmemory": "latest",
+    "@medusajs/cache-redis": "latest",
+    "@medusajs/event-bus-local": "latest",
+    "@medusajs/event-bus-redis": "latest",
+    "@medusajs/file-local": "latest",
+    "@medusajs/icons": "^1.1.0",
+    "@medusajs/medusa": "latest",
+    "@medusajs/medusa-cli": "^1.3.21",
+    "@tanstack/react-query": "4.22.0",
+    "@types/express": "^4.17.2",
+    "@types/jest": "^27.4.0",
+    "@types/node": "^17.0.8",
+    "@types/react-beautiful-dnd": "^13",
+    "body-parser": "^1.19.0",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.0.3",
+    "eslint": "^6.8.0",
+    "express": "^4.17.2",
+    "jest": "^27.3.1",
+    "medusa-interfaces": "^1.3.7",
+    "medusa-payment-manual": "^1.0.24",
+    "mongoose": "^8.0.4",
+    "prism-react-renderer": "^2.0.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "rimraf": "^5.0.7",
+    "ts-jest": "^27.0.7",
+    "ts-loader": "^9.2.6",
+    "typeorm": "^0.3.16",
+    "typescript": "^4.5.2"
+  },
+  "peerDependencies": {
+    "@medusajs/admin": "^7.1.5",
+    "@medusajs/medusa": "^1.17.4",
+    "@medusajs/ui": "^3.0.1",
+    "medusa-react": "^9.0.13",
+    "react-router-dom": "^6.13.0"
+  },
+  "jest": {
+    "globals": {
+      "ts-jest": {
+        "tsconfig": "tsconfig.spec.json"
+      }
+    },
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/node_modules/"
+    ],
+    "rootDir": "src",
+    "testRegex": "(/__tests__/.*|\\.(test|spec))\\.(ts|js)$",
+    "transform": {
+      ".ts": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s"
+    ],
+    "coverageDirectory": "./coverage",
+    "testEnvironment": "node"
+  },
+  "dependencies": {
+    "@grapesjs/react": "^1.0.0",
+    "@measured/puck": "^0.18.3",
+    "@microlink/react-json-view": "^1.23.4",
+    "@pankajpatel/rjsf-tailwind": "^0.0.4",
+    "@radix-ui/react-popover": "^1.1.4",
+    "@remirror/pm": "^2.0.8",
+    "@remirror/react": "^2.0.35",
+    "@remirror/react-editors": "^1.0.41",
+    "@rjsf/bootstrap-4": "^5.22.4",
+    "@rjsf/chakra-ui": "^5.22.4",
+    "@rjsf/core": "^5.22.4",
+    "@rjsf/utils": "^5.23.0",
+    "@rjsf/validator-ajv8": "^5.22.4",
+    "@uiw/react-md-editor": "^4.0.4",
+    "grapesjs": "^0.22.1",
+    "grapesjs-blocks-basic": "^1.0.2",
+    "grapesjs-plugin-forms": "^2.0.6",
+    "grapesjs-preset-webpage": "^1.0.3",
+    "lucide-react": "^0.515.0",
+    "next-remove-imports": "^1.0.12",
+    "react-beautiful-dnd": "^13.1.1",
+    "react-inspector": "^6.0.2",
+    "react-quill": "^2.0.0",
+    "remirror": "^2.0.39",
+    "uuid": "^11.0.3"
+  },
+  "packageManager": "yarn@4.9.1"
+}

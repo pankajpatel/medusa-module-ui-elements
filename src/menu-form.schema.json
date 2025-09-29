@@ -1,0 +1,119 @@
+{
+  "definitions": {
+    "cta": {
+      "title": "CTA",
+      "type": "object",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "link": {
+          "title": "Link",
+          "type": "string"
+        }
+      },
+      "required": ["label", "link"]
+    },
+    "link": {
+      "title": "Link",
+      "type": "object",
+      "properties": {
+        "cta": {
+          "$ref": "#/definitions/cta"
+        }
+      },
+      "required": ["cta"]
+    },
+    "image": {
+      "title": "Image",
+      "type": "object",
+      "properties": {
+        "asset": {
+          "title": "Asset",
+          "type": "object",
+          "properties": {
+            "url": {
+              "title": "URL",
+              "type": "string"
+            }
+          },
+          "required": ["url"]
+        }
+      },
+      "required": ["asset"]
+    },
+    "card": {
+      "title": "Card",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "cta": {
+          "$ref": "#/definitions/cta"
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        }
+      },
+      "required": ["title", "cta", "image"]
+    },
+    "column": {
+      "title": "Column",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "links": {
+          "title": "Links",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/link"
+          }
+        }
+      },
+      "required": ["links"]
+    },
+    "megaMenuSchema": {
+      "title": "Mega Menu",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "columns": {
+          "title": "Columns",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/column"
+          }
+        },
+        "cards": {
+          "title": "Cards",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/card"
+          }
+        }
+      },
+      "required": ["columns", "cards"]
+    }
+  },
+  "type": "array",
+  "title": "Menu Items",
+  "items": {
+    "oneOf": [
+      {
+        "$ref": "#/definitions/megaMenuSchema"
+      },
+      {
+        "$ref": "#/definitions/link"
+      }
+    ]
+  }
+}

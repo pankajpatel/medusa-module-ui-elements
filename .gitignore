@@ -1,0 +1,7 @@
+./admin
+dist
+node_modules
+*.log*
+
+.yarn/*
+!.yarn/releases
